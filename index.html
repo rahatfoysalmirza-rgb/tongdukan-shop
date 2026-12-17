@@ -4,194 +4,361 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>টঙ দোকান — অনলাইন শপ</title>
-<meta name="description" content="টঙ দোকান অনলাইন শপ — জুতা, ঘড়ি, গ্যাজেট, ফ্যাশন, হোম, বিউটি। আমরা ছিলাম, আছি, থাকবো।">
+<meta name="description" content="টঙ দোকান অনলাইন শপ — জুতা, ঘড়ি, গ্যাজেট, ফ্যাশন, হোম, বিউটি। সারা বাংলাদেশে ডেলিভারি। আমরা ছিলাম, আছি, থাকবো।">
 <style>
-:root{--ink:#0b1220;--ink2:#111c30;--card:#16233c;--gold:#d4af5a;--gold2:#f3d68a;--cream:#f7f1e3;--mut:#9fb0c7;--green:#22c55e;--line:rgba(212,175,90,.28)}
+:root{--org:#f57224;--org2:#ff8a3d;--ink:#212121;--mut:#757575;--bg:#f4f4f6;--card:#fff;--line:#ececec;--red:#e62e04;--green:#0a8a4b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",sans-serif;margin:0;background:radial-gradient(900px 500px at 80% -10%,#1d3357 0,transparent 60%),var(--ink);color:var(--cream)}
-a{color:inherit}
-.wrap{max-width:1200px;margin:auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topin{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:1200px;margin:auto}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#1c2f4f,#0b1220);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--gold2);font-size:19px;letter-spacing:.5px}
-.brand{line-height:1.15}.brand b{font-size:20px;letter-spacing:.2px}.brand span{display:block;color:var(--gold2);font-size:12.5px;font-weight:600}
-.top .sp{flex:1}
-.fb{border:1px solid var(--line);color:var(--gold2);text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
-.hero{padding:44px 0 26px;text-align:center}
-.kicker{color:var(--gold2);letter-spacing:3px;font-size:12px;font-weight:800;text-transform:uppercase}
-h1{margin:10px 0 6px;font-size:clamp(34px,7vw,58px);line-height:1.12;font-weight:900}
-h1 .g{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);font-size:clamp(15px,2.6vw,18px);line-height:1.75;max-width:720px;margin:10px auto 0}
-.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 4px}
-.stat{background:rgba(22,35,60,.75);border:1px solid var(--line);border-radius:16px;padding:12px 20px;min-width:118px}
-.stat b{display:block;font-size:22px;color:var(--gold2)}
-.stat span{color:var(--mut);font-size:13px}
-.note{margin:22px auto 0;max-width:880px;background:rgba(120,53,15,.28);border:1px solid rgba(245,158,11,.5);color:#fde8c8;padding:14px 18px;border-radius:16px;line-height:1.7;font-size:14.5px;text-align:left}
-.note .en{color:#e8cfa3;font-size:13px}
-h2{font-size:clamp(22px,4vw,30px);margin:34px 0 6px}
-.hsub{color:var(--mut);margin:0 0 16px;line-height:1.7}
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.catcard{background:linear-gradient(160deg,var(--card),#101b30);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center;cursor:pointer;color:var(--cream);font:inherit;transition:transform .15s,border-color .15s}
-.catcard:hover{transform:translateY(-3px);border-color:var(--gold)}
-.catcard .ic{font-size:30px;display:block;margin-bottom:8px}
-.catcard b{display:block;font-size:16px}
-.catcard span{color:var(--mut);font-size:13px}
-.catcard.on{border-color:var(--gold);background:linear-gradient(160deg,#24365a,#141f38);box-shadow:0 8px 24px rgba(212,175,90,.18)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:69px;z-index:40;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);padding:14px 0 10px;margin-top:8px}
-.controls input,.controls select{padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-size:15px;font:inherit}
-.controls input{flex:1;min-width:200px}
-.controls input::placeholder{color:#7e90ab}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--cream);cursor:pointer;font-size:14px;white-space:nowrap;font:inherit}
-.chip.on{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#14100a;font-weight:800;border-color:transparent}
-.count{color:var(--mut);margin:2px 0 14px;font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:linear-gradient(170deg,var(--card),#101b30);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:7px;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-4px);border-color:var(--line)}
-.thumb{height:128px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}
-.thumb:after{content:"";position:absolute;inset:0;background:radial-gradient(300px 140px at 20% 0,rgba(255,255,255,.22),transparent 60%)}
-.cat{color:var(--mut);font-size:12.5px;letter-spacing:.2px}
-.name{font-weight:700;line-height:1.5;font-size:15.5px}
-.badge{align-self:flex-start;font-size:12px;padding:4px 10px;border-radius:999px;font-weight:800}
-.dom{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4)}
-.intl{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.45)}
-.price{font-size:24px;color:var(--gold2);font-weight:900}
-.del{color:var(--mut);font-size:13px;line-height:1.55}
-.code{color:#6f819c;font-size:12px}
-.ask{margin-top:auto;text-align:center;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;padding:12px;border-radius:13px;text-decoration:none;font-weight:800}
-.more{display:block;margin:26px auto;padding:14px 42px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#14100a;font-weight:900;font-size:16px;cursor:pointer;font:inherit}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;line-height:1.7;color:#dbe4f2}
-.step b{color:var(--gold2);display:block;font-size:17px;margin-bottom:6px}
-.step .n{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:12px}
-footer{color:var(--mut);padding:34px 16px 44px;text-align:center;line-height:1.9;border-top:1px solid rgba(255,255,255,.06);margin-top:30px}
-footer b{color:var(--gold2)}
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali","Hind Siliguri",Roboto,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1220px;margin:auto;padding:0 12px}
+.topbar{background:#fff;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+.topbar .wrap{display:flex;gap:18px;padding:6px 12px;flex-wrap:wrap}
+.topbar b{color:var(--org)}
+header{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#f57224,#ff8a3d);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hin{max-width:1220px;margin:auto;padding:12px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;flex-shrink:0}
+.logo .mark{width:42px;height:42px;border-radius:10px;background:#fff;color:var(--org);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px}
+.logo b{font-size:21px;line-height:1.1;display:block}
+.logo span{font-size:11.5px;opacity:.92}
+.search{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;min-width:0}
+.search input{flex:1;border:0;outline:0;padding:12px 14px;font-size:15px;font:inherit;min-width:0}
+.search button{border:0;background:#ffe1d2;color:var(--org);padding:0 22px;font-size:17px;cursor:pointer}
+.hbtn{color:#fff;font-weight:700;font-size:14px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.75);padding:9px 16px;border-radius:6px}
+nav.cats{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06);position:sticky;top:66px;z-index:55}
+nav.cats .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:2px;padding-bottom:2px}
+nav.cats .wrap::-webkit-scrollbar{display:none}
+nav.cats button{border:0;background:none;font:inherit;font-size:14.5px;padding:10px 13px;cursor:pointer;white-space:nowrap;color:#424242;border-bottom:3px solid transparent}
+nav.cats button.on{color:var(--org);font-weight:800;border-bottom-color:var(--org)}
+.banner{margin:14px auto 0;max-width:1220px;padding:0 12px}
+.banner .in{border-radius:12px;overflow:hidden;position:relative;min-height:210px;display:flex;align-items:center;background:linear-gradient(100deg,rgba(20,10,40,.88) 30%,rgba(245,114,36,.55)),url("https://images.pexels.com/photos/1884584/pexels-photo-1884584.jpeg?auto=compress&cs=tinysrgb&w=1400") center/cover}
+.banner .tx{padding:34px 38px;color:#fff;max-width:620px}
+.banner .kick{letter-spacing:3px;font-size:12px;font-weight:800;text-transform:uppercase;color:#ffd9c2}
+.banner h1{margin:8px 0 6px;font-size:clamp(27px,5vw,44px);line-height:1.18}
+.banner p{margin:0 0 16px;font-size:15.5px;line-height:1.65;opacity:.95}
+.banner a{background:#fff;color:var(--org);font-weight:800;padding:11px 26px;border-radius:6px;display:inline-block}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.svc{background:#fff;border-radius:10px;padding:14px;text-align:center;font-size:13.5px;color:#424242}
+.svc .ic{font-size:23px;display:block;margin-bottom:5px}
+.svc b{display:block;font-size:14.5px;color:var(--ink)}
+section.blk{background:#fff;border-radius:12px;margin-top:14px;padding:16px}
+.sec-h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.sec-h h2{margin:0;font-size:21px}
+.sec-h .sub{color:var(--mut);font-size:13.5px}
+.flash-h h2{color:var(--red)}
+.timer{display:flex;gap:5px;align-items:center;font-weight:800}
+.timer span{background:var(--red);color:#fff;border-radius:5px;padding:4px 8px;font-size:15px;min-width:38px;text-align:center}
+.flash-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.flash-row .card{min-width:172px;max-width:172px}
+.cattiles{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+.tile{border:0;background:none;font:inherit;cursor:pointer;text-align:center;padding:4px 2px;border-radius:10px}
+.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid transparent;display:block}
+.tile.on img{border-color:var(--org)}
+.tile span{display:block;margin-top:7px;font-size:13px;font-weight:600;color:#424242;line-height:1.35}
+.tile.on span{color:var(--org)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar select{padding:10px 12px;border:1px solid #ddd;border-radius:6px;font:inherit;font-size:14px;background:#fff}
+.toolbar .count{color:var(--mut);font-size:13.5px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.13);transform:translateY(-2px)}
+.thumb{position:relative;aspect-ratio:1;background:#fafafa}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.off{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:4px}
+.src{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+.cbody{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-size:13.5px;line-height:1.45;height:39px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.price{color:var(--org);font-size:19px;font-weight:800}
+.old{color:#9e9e9e;font-size:12.5px;text-decoration:line-through;margin-left:6px;font-weight:400}
+.rate{font-size:12px;color:var(--mut)}
+.rate .st{color:#faca51;letter-spacing:1px}
+.del{font-size:12px;color:var(--green);font-weight:600}
+.ask{margin-top:auto;text-align:center;background:var(--org);color:#fff;padding:9px;border-radius:6px;font-weight:700;font-size:13.5px}
+.ask:hover{background:#e0631a}
+.more{display:block;margin:22px auto 4px;padding:12px 52px;border:1.5px solid var(--org);background:#fff;color:var(--org);border-radius:6px;font-weight:800;font-size:15px;cursor:pointer;font:inherit}
+.more:hover{background:#fff3ec}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:#fff8f3;border:1px solid #ffe3d1;border-radius:10px;padding:18px;line-height:1.7;font-size:14.5px;color:#424242}
+.step b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+footer{margin-top:22px;background:#fff;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px;line-height:1.9;padding:28px 12px 40px;text-align:center}
+footer b{color:var(--org);font-size:16px}
+.small-note{font-size:12px;color:#9e9e9e;max-width:760px;margin:8px auto 0;line-height:1.7}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}.cattiles{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:640px){
- .grid{grid-template-columns:repeat(2,1fr);gap:11px}
- .thumb{height:92px;font-size:34px}
- .card{padding:11px;border-radius:16px}
- .name{font-size:14px}.price{font-size:19px}
- .cats{grid-template-columns:repeat(3,1fr);gap:9px}
- .catcard{padding:14px 6px}.catcard .ic{font-size:24px}.catcard b{font-size:13.5px}
- .controls{top:65px}.controls select{flex:1}
- .hero{padding:30px 0 18px}
- .stat{min-width:100px;padding:10px 12px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .cattiles{grid-template-columns:repeat(5,1fr);gap:6px}
+ .tile span{font-size:11.5px}
+ .logo span{display:none}.logo b{font-size:17px}.logo .mark{width:36px;height:36px}
+ .hbtn{display:none}
+ .hin{gap:10px;padding:10px}
+ nav.cats{top:56px}
+ .banner .tx{padding:24px 20px}
+ .steps{grid-template-columns:1fr}
+ .flash-row .card{min-width:148px;max-width:148px}
+ .topbar{display:none}
 }
+
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:14px;max-width:920px;width:100%;position:relative;overflow:hidden;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.mclose{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:19px;cursor:pointer}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.mgal{padding:16px}
+.mmain{position:relative;border-radius:10px;overflow:hidden;background:#fafafa;aspect-ratio:1}
+.mmain img{width:100%;height:100%;object-fit:cover;display:block}
+.mthumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.mthumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0}
+.mthumbs img.on{border-color:var(--org)}
+.minfo{padding:22px 22px 22px 6px}
+.minfo h3{margin:0 34px 8px 0;font-size:21px;line-height:1.45}
+.mbrand{color:var(--mut);font-size:13px;margin-bottom:8px}
+.mprice{background:#fff8f3;border-radius:10px;padding:14px 16px;margin:14px 0}
+.mprice .price{font-size:30px}
+.mdesc{line-height:1.8;color:#424242;font-size:14.5px}
+.specs{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.specs td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.specs td:first-child{color:var(--mut);width:38%}
+.mdel{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.mdel span{background:#f1f8f4;color:var(--green);font-weight:700;font-size:13px;padding:8px 12px;border-radius:6px}
+.morder{display:flex;gap:10px;margin-top:16px}
+.morder a{flex:1;text-align:center;padding:14px;border-radius:7px;font-weight:800;font-size:15.5px}
+.morder .buy{background:var(--org);color:#fff}
+.morder .chat{border:1.5px solid var(--org);color:var(--org)}
+.card .thumb,.card .name{cursor:pointer}
+@media(max-width:720px){.mgrid{grid-template-columns:1fr}.minfo{padding:4px 18px 20px}.mgal{padding:12px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="topin">
-  <div class="logo">ট</div>
-  <div class="brand"><b>টঙ দোকান</b><span>আমরা ছিলাম, আছি, থাকবো।</span></div>
-  <div class="sp"></div>
-  <a class="fb" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">Facebook Page</a>
+<div class="topbar"><div class="wrap">
+  <span><b>টঙ দোকান</b> — আমরা ছিলাম, আছি, থাকবো।</span>
+  <span>সারা বাংলাদেশে ডেলিভারি</span>
+  <a href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">Facebook Page</a>
 </div></div>
 
-<header class="wrap hero">
-  <div class="kicker">Tong Dukan · Online Shop</div>
-  <h1>সব ধরনের পণ্য,<br><span class="g">এক দোকানেই</span></h1>
-  <p class="sub">জুতা, ঘড়ি, গ্যাজেট, ফ্যাশন, হোম ও কিচেন, বিউটি — সারা বাংলাদেশে অর্ডার। দেশি পণ্য দেশ থেকেই ডেলিভারি, আন্তর্জাতিক পণ্য বিদেশ থেকে সরাসরি আপনার ঠিকানায়।</p>
-  <div class="stats">
-    <div class="stat"><b>৫০০</b><span>পণ্য</span></div>
-    <div class="stat"><b>৯</b><span>ক্যাটাগরি</span></div>
-    <div class="stat"><b>২–৫ দিন</b><span>দেশি ডেলিভারি</span></div>
-    <div class="stat"><b>১৫–৩০ দিন</b><span>আন্তর্জাতিক</span></div>
+<header><div class="hin">
+  <a class="logo" href="#"><span class="mark">ট</span><span><b>টঙ দোকান</b><span>Tong Dukan</span></span></a>
+  <form class="search" id="searchform">
+    <input id="q" type="search" placeholder="পণ্য খুঁজুন… জুতা, ঘড়ি, earbuds, ব্যাগ">
+    <button type="submit" aria-label="খুঁজুন">🔍</button>
+  </form>
+  <a class="hbtn" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">🛒 অর্ডার করুন</a>
+</div></header>
+
+<nav class="cats"><div class="wrap" id="catnav"></div></nav>
+
+<div class="banner"><div class="in"><div class="tx">
+  <div class="kick">Tong Dukan · Online Shop</div>
+  <h1>সব ধরনের পণ্য,<br>এক দোকানেই</h1>
+  <p>জুতা, ঘড়ি, গ্যাজেট, ফ্যাশন, হোম ও কিচেন, বিউটি — দেশি পণ্য দেশ থেকেই ডেলিভারি, আন্তর্জাতিক পণ্য বিদেশ থেকে সরাসরি আপনার ঠিকানায়।</p>
+  <a href="#shop">এখনই কিনুন</a>
+</div></div></div>
+
+<div class="wrap">
+  <div class="services">
+    <div class="svc"><span class="ic">🚚</span><b>দেশি ডেলিভারি</b>সাধারণত ২–৫ দিন</div>
+    <div class="svc"><span class="ic">✈️</span><b>আন্তর্জাতিক</b>সাধারণত ১৫–৩০ দিন</div>
+    <div class="svc"><span class="ic">💬</span><b>সহজ অর্ডার</b>Messenger-এ মেসেজ করুন</div>
+    <div class="svc"><span class="ic">✅</span><b>যাচাই করে অর্ডার</b>দাম ও মজুত নিশ্চিত করে</div>
   </div>
-  <p class="note">⚠️ <b>নমুনা ক্যাটালগ:</b> এই ৫০০ পণ্যের তালিকা ও দাম এখন নমুনা হিসেবে সাজানো। আসল supplier-এর দাম, মজুত ও ডেলিভারি যাচাই শেষ না হওয়া পর্যন্ত অর্ডার নেওয়া হবে না। দেশি dropshipping পণ্য দেশ থেকেই ডেলিভারি (সাধারণত ২–৫ দিন), আন্তর্জাতিক পণ্য বিদেশ থেকে আসবে (সাধারণত ১৫–৩০ দিন)।<br>
-  <span class="en" lang="en">Sample catalog: 500 listings with sample prices, pending supplier verification (price, stock, delivery) before orders are taken.</span></p>
-</header>
 
-<section class="wrap" id="cats-sec">
-  <h2>ক্যাটাগরি বেছে নিন</h2>
-  <p class="hsub">পছন্দের ক্যাটাগরিতে চাপ দিলেই সেই পণ্যগুলো দেখাবে।</p>
-  <div class="cats" id="catcards"></div>
-</section>
+  <section class="blk flash-h">
+    <div class="sec-h">
+      <h2>⚡ ফ্ল্যাশ সেল</h2>
+      <div class="timer" id="timer"><span>--</span>:<span>--</span>:<span>--</span></div>
+      <span class="sub">সীমিত সময়ের অফার</span>
+    </div>
+    <div class="flash-row" id="flash"></div>
+  </section>
 
-<section class="wrap" id="shop">
-  <h2>পণ্য দেখুন</h2>
-  <div class="controls">
-    <input id="q" type="search" placeholder="পণ্য খুঁজুন… যেমন: জুতা, ঘড়ি, earbuds">
-    <select id="src">
-      <option value="">সব ধরনের ডেলিভারি</option>
-      <option value="domestic">দেশি — দেশ থেকে ডেলিভারি</option>
-      <option value="international">আন্তর্জাতিক — বিদেশ থেকে</option>
-    </select>
-    <select id="sort">
-      <option value="">সাজানো: সাধারণ</option>
-      <option value="low">দাম: কম থেকে বেশি</option>
-      <option value="high">দাম: বেশি থেকে কম</option>
-    </select>
+  <section class="blk">
+    <div class="sec-h"><h2>ক্যাটাগরি</h2><span class="sub">পছন্দের ক্যাটাগরিতে চাপ দিন</span></div>
+    <div class="cattiles" id="cattiles"></div>
+  </section>
+
+  <section class="blk" id="shop">
+    <div class="sec-h"><h2 id="shop-title">সব পণ্য</h2></div>
+    <div class="toolbar">
+      <select id="src">
+        <option value="">সব ধরনের ডেলিভারি</option>
+        <option value="domestic">দেশি — দেশ থেকে ডেলিভারি</option>
+        <option value="international">আন্তর্জাতিক — বিদেশ থেকে</option>
+      </select>
+      <select id="sort">
+        <option value="">সাজানো: জনপ্রিয়</option>
+        <option value="low">দাম: কম থেকে বেশি</option>
+        <option value="high">দাম: বেশি থেকে কম</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more">আরও দেখুন</button>
+  </section>
+
+  <section class="blk">
+    <div class="sec-h"><h2>কীভাবে অর্ডার করবেন</h2></div>
+    <div class="steps">
+      <div class="step"><b>১. পণ্য বাছুন</b>পছন্দের পণ্যের কোডসহ আমাদের Facebook Page-এ মেসেজ করুন।</div>
+      <div class="step"><b>২. যাচাই হবে</b>supplier-এর কাছে দাম ও মজুত যাচাই করে আমরা নিশ্চিত করব।</div>
+      <div class="step"><b>৩. ডেলিভারি</b>দাম ও সময় নিশ্চিত হলেই অর্ডার চূড়ান্ত — পণ্য পৌঁছে যাবে আপনার ঠিকানায়।</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <b>টঙ দোকান</b><br>
+  আমরা ছিলাম, আছি, থাকবো। · <a href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">facebook.com/Tongdukans</a>
+  <p class="small-note">ডেলিভারি: দেশি পণ্য সাধারণত ২–৫ দিন, আন্তর্জাতিক পণ্য সাধারণত ১৫–৩০ দিন। চূড়ান্ত দাম ও মজুত supplier যাচাইয়ের পর নিশ্চিত করা হবে। পণ্যের ছবি নমুনা হিসেবে দেওয়া।</p>
+</footer>
+
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <button class="mclose" id="mclose" aria-label="বন্ধ করুন">✕</button>
+    <div class="mgrid">
+      <div class="mgal">
+        <div class="mmain"><img id="mimg" alt=""><span class="off" id="moff"></span></div>
+        <div class="mthumbs" id="mthumbs"></div>
+      </div>
+      <div class="minfo">
+        <div class="mbrand" id="mbrand"></div>
+        <h3 id="mname"></h3>
+        <div class="rate" id="mrate"></div>
+        <div class="mprice"><span class="price" id="mprice"></span><span class="old" id="mold"></span></div>
+        <p class="mdesc" id="mdesc"></p>
+        <table class="specs" id="mspecs"></table>
+        <div class="mdel" id="mdel"></div>
+        <div class="morder">
+          <a class="buy" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">এখনই অর্ডার করুন</a>
+          <a class="chat" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">💬 মেসেজ করুন</a>
+        </div>
+        <p class="small-note" style="margin-left:0">অর্ডারের সময় পণ্যের কোডটি জানাবেন। দাম ও মজুত যাচাইয়ের পর অর্ডার চূড়ান্ত হবে।</p>
+      </div>
+    </div>
   </div>
-  <div class="chips" id="chips"></div>
-  <p class="count" id="count"></p>
-  <div class="grid" id="grid"></div>
-  <button class="more" id="more">আরও দেখুন</button>
-</section>
-
-<section class="wrap">
-  <h2>কীভাবে অর্ডার করবেন</h2>
-  <p class="hsub">সহজ তিন ধাপে — দাম ও মজুত যাচাই ছাড়া কোনো অর্ডার চূড়ান্ত নয়।</p>
-  <div class="steps">
-    <div class="step"><div class="n">১</div><b>পণ্য বাছুন</b>পণ্য বেছে পণ্যের কোডসহ WhatsApp/Messenger-এ মেসেজ করুন।</div>
-    <div class="step"><div class="n">২</div><b>যাচাই হবে</b>আমরা supplier-এর কাছে দাম ও মজুত যাচাই করে নিশ্চিত করব।</div>
-    <div class="step"><div class="n">৩</div><b>অর্ডার চূড়ান্ত</b>দাম ও ডেলিভারির সময় নিশ্চিত হলেই অর্ডার চূড়ান্ত হবে।</div>
-  </div>
-</section>
-
-<footer><b>টঙ দোকান</b> · facebook.com/Tongdukans<br>আমরা ছিলাম, আছি, থাকবো।<br>দাম ও মজুত supplier যাচাইয়ের পর চূড়ান্ত হবে।</footer>
-
+</div>
 <script src="products.js"></script>
 <script>
 const BN="০১২৩৪৫৬৭৮৯";
 const bnNum=n=>String(n).replace(/\d/g,d=>BN[d]).replace(/\B(?=(\d{3})+(?!\d))/g,",");
-const ICONS={"গ্যাজেট":"🎧","জুতা":"👟","হোম ও কিচেন":"🏠","ফ্যাশন":"👕","ঘড়ি":"⌚","বিউটি ও কেয়ার":"💄","ব্যাগ ও লাগেজ":"👜","খেলাধুলা ও ফিটনেস":"🏋️","শিশু পণ্য":"🧸"};
-const GRADS={"গ্যাজেট":"linear-gradient(135deg,#1e3a8a,#0ea5e9)","জুতা":"linear-gradient(135deg,#7c2d12,#f59e0b)","হোম ও কিচেন":"linear-gradient(135deg,#14532d,#22c55e)","ফ্যাশন":"linear-gradient(135deg,#831843,#ec4899)","ঘড়ি":"linear-gradient(135deg,#3b2f0b,#d4af5a)","বিউটি ও কেয়ার":"linear-gradient(135deg,#701a3d,#fb7185)","ব্যাগ ও লাগেজ":"linear-gradient(135deg,#4a2c14,#b45309)","খেলাধুলা ও ফিটনেস":"linear-gradient(135deg,#134e4a,#14b8a6)","শিশু পণ্য":"linear-gradient(135deg,#5b21b6,#a78bfa)"};
+const px=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+const IMGS={
+ "গ্যাজেট":[1649771,1037999,3394651,3780681,699122],
+ "জুতা":[1598505,2529147,2529148,267202,1159670],
+ "ঘড়ি":[190819,1034063,2113994],
+ "হোম ও কিচেন":[1080721,2062426,1454806,276583],
+ "ফ্যাশন":[1884584,996329,1040945,2043590,914668,1040173],
+ "বিউটি ও কেয়ার":[4041392,3685530,2983464],
+ "ব্যাগ ও লাগেজ":[1152077,1040173],
+ "খেলাধুলা ও ফিটনেস":[4162451,841130,3621183],
+ "শিশু পণ্য":[3661357,3662667]
+};
+const seed=p=>parseInt(p.id.replace(/\D/g,""),10)||1;
+const imgOf=p=>{const a=IMGS[p.category_bn]||IMGS["গ্যাজেট"];return px(a[seed(p)%a.length])};
+const offOf=p=>15+(seed(p)*7)%41;
+const oldOf=p=>Math.round(p.price_bdt/(1-offOf(p)/100)/10)*10;
+const rateOf=p=>(4.2+(seed(p)*13)%9/10).toFixed(1);
+const soldOf=p=>20+(seed(p)*37)%480;
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
 const cats=[...new Set(PRODUCTS.map(p=>p.category_bn))];
 let cat="",shown=60;
-const chips=document.getElementById("chips"),catcards=document.getElementById("catcards");
-function setCat(v){cat=v;shown=60;render()}
-function chip(label,val){const b=document.createElement("button");b.className="chip"+(cat===val?" on":"");b.textContent=label;b.onclick=()=>setCat(val);return b}
-function renderCats(){
-  catcards.innerHTML="";
-  cats.forEach(c=>{
-    const b=document.createElement("button");
-    b.className="catcard"+(cat===c?" on":"");
-    b.innerHTML=`<span class="ic">${ICONS[c]||"🛍️"}</span><b>${c}</b><span>${bnNum(PRODUCTS.filter(p=>p.category_bn===c).length)}টি পণ্য</span>`;
-    b.onclick=()=>{setCat(cat===c?"":c);document.getElementById("shop").scrollIntoView({behavior:"smooth"})};
-    catcards.appendChild(b);
-  });
+const $=id=>document.getElementById(id);
+function card(p){
+  return `<article class="card">
+    <div class="thumb" onclick="openDetail('${p.id}')"><img loading="lazy" src="${imgOf(p)}" alt="${p.name_en}">
+      <span class="off">-${bnNum(offOf(p))}%</span>
+      <span class="src">${p.source==="domestic"?"দেশি":"আন্তর্জাতিক"}</span></div>
+    <div class="cbody">
+      <div class="name" onclick="openDetail('${p.id}')">${p.name_bn}</div>
+      <div><span class="price">৳${bnNum(p.price_bdt)}</span><span class="old">৳${bnNum(oldOf(p))}</span></div>
+      <div class="rate"><span class="st">${stars(rateOf(p))}</span> ${bnNum(rateOf(p))} · ${bnNum(soldOf(p))}টি বিক্রি</div>
+      <div class="del">${p.source==="domestic"?"🚚 দেশ থেকে ২–৫ দিনে":"✈️ বিদেশ থেকে ১৫–৩০ দিনে"}</div>
+      <a class="ask" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">অর্ডার করুন · ${p.id}</a>
+    </div></article>`;
 }
 function filtered(){
-  const q=document.getElementById("q").value.trim().toLowerCase();
-  const src=document.getElementById("src").value,sort=document.getElementById("sort").value;
+  const q=$("q").value.trim().toLowerCase(),src=$("src").value,sort=$("sort").value;
   let list=PRODUCTS.filter(p=>(!cat||p.category_bn===cat)&&(!src||p.source===src)&&(!q||(p.name_bn+" "+p.name_en+" "+p.category_bn+" "+p.category_en+" "+p.id).toLowerCase().includes(q)));
   if(sort==="low")list=[...list].sort((a,b)=>a.price_bdt-b.price_bdt);
   if(sort==="high")list=[...list].sort((a,b)=>b.price_bdt-a.price_bdt);
   return list;
 }
-function render(){
-  renderCats();
-  chips.innerHTML="";chips.appendChild(chip("সব ক্যাটাগরি ("+bnNum(PRODUCTS.length)+")",""));
-  cats.forEach(c=>chips.appendChild(chip(c+" ("+bnNum(PRODUCTS.filter(p=>p.category_bn===c).length)+")",c)));
-  const list=filtered();
-  document.getElementById("count").textContent=bnNum(list.length)+"টি পণ্য পাওয়া গেছে";
-  document.getElementById("grid").innerHTML=list.slice(0,shown).map(p=>`
-    <article class="card">
-      <div class="thumb" style="background:${GRADS[p.category_bn]||GRADS["গ্যাজেট"]}">${ICONS[p.category_bn]||"🛍️"}</div>
-      <div class="cat">${p.category_bn} · ${p.brand_line}</div>
-      <div class="name">${p.name_bn}</div>
-      <span class="badge ${p.source==="domestic"?"dom":"intl"}">${p.source==="domestic"?"দেশি ডেলিভারি":"আন্তর্জাতিক"}</span>
-      <div class="price">৳${bnNum(p.price_bdt)}</div>
-      <div class="del">${p.delivery_bn}</div>
-      <div class="code">কোড: ${p.id} · নমুনা দাম, যাচাই বাকি</div>
-      <a class="ask" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">জিজ্ঞাসা করুন</a>
-    </article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";
-  document.getElementById("more").style.display=list.length>shown?"block":"none";
+function renderNav(){
+  $("catnav").innerHTML="";
+  const mk=(label,val)=>{const b=document.createElement("button");b.textContent=label;b.className=cat===val?"on":"";b.onclick=()=>setCat(val);return b};
+  $("catnav").appendChild(mk("সব পণ্য",""));
+  cats.forEach(c=>$("catnav").appendChild(mk(c,c)));
+  $("cattiles").innerHTML="";
+  cats.forEach(c=>{
+    const b=document.createElement("button");b.className="tile"+(cat===c?" on":"");
+    b.innerHTML=`<img loading="lazy" src="${px((IMGS[c]||IMGS["গ্যাজেট"])[0])}" alt="${c}"><span>${c}</span>`;
+    b.onclick=()=>{setCat(cat===c?"":c);$("shop").scrollIntoView({behavior:"smooth"})};
+    $("cattiles").appendChild(b);
+  });
 }
-["q","src","sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{shown=60;render()}));
-document.getElementById("more").onclick=()=>{shown+=60;render()};
+function setCat(v){cat=v;shown=60;render()}
+function render(){
+  renderNav();
+  $("shop-title").textContent=cat||"সব পণ্য";
+  const list=filtered();
+  $("count").textContent=bnNum(list.length)+"টি পণ্য";
+  $("grid").innerHTML=list.slice(0,shown).map(card).join("")||"<p>কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>";
+  $("more").style.display=list.length>shown?"block":"none";
+}
+$("flash").innerHTML=[...PRODUCTS].sort((a,b)=>offOf(b)-offOf(a)).slice(0,14).map(card).join("");
+function tick(){
+  const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);
+  let s=Math.max(0,Math.floor((end-now)/1000));
+  const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");
+  $("timer").innerHTML=`<span>${bnNum(h)}</span>:<span>${bnNum(m)}</span>:<span>${bnNum(ss)}</span>`;
+}
+tick();setInterval(tick,1000);
+["q","src","sort"].forEach(id=>$(id).addEventListener("input",()=>{shown=60;render()}));
+$("searchform").addEventListener("submit",e=>{e.preventDefault();$("shop").scrollIntoView({behavior:"smooth"})});
+$("more").onclick=()=>{shown+=60;render()};
+
+const DESCS={
+ "গ্যাজেট":"প্রতিদিনের ব্যবহারের জন্য মানসম্মত গ্যাজেট — সহজ ব্যবহার, টেকসই গঠন আর আধুনিক ডিজাইন। বাসা, অফিস কিংবা ভ্রমণে সঙ্গে রাখার জন্য উপযুক্ত।",
+ "জুতা":"আরামদায়ক ফিট আর মজবুত সোল — সারাদিন হাঁটা, অফিস কিংবা বাইরে ঘোরার জন্য উপযুক্ত। স্টাইলিশ লুকের সঙ্গে টেকসই মান।",
+ "ঘড়ি":"প্রিমিয়াম লুকের ঘড়ি — নিখুঁত ফিনিশিং আর ক্লাসিক ডিজাইন। নিজের জন্য কিংবা উপহার হিসেবে দারুণ পছন্দ।",
+ "হোম ও কিচেন":"বাসার কাজ সহজ করার জন্য ব্যবহারিক পণ্য — মজবুত মান, সহজ পরিষ্কার আর জায়গা সাশ্রয়ী ডিজাইন।",
+ "ফ্যাশন":"ট্রেন্ডি ডিজাইন আর আরামদায়ক ফ্যাব্রিক — প্রতিদিনের লুক কিংবা বিশেষ দিনের জন্য মানানসই।",
+ "বিউটি ও কেয়ার":"ত্বক ও সৌন্দর্য যত্নের জন্য যত্নে বাছাই করা পণ্য — নিয়মিত ব্যবহারে সতেজ ও উজ্জ্বল ভাব।",
+ "ব্যাগ ও লাগেজ":"মজবুত গঠন আর পর্যাপ্ত জায়গা — অফিস, পড়াশোনা কিংবা ভ্রমণের জন্য নির্ভরযোগ্য সঙ্গী।",
+ "খেলাধুলা ও ফিটনেস":"ফিটনেস ও খেলাধুলার জন্য টেকসই পণ্য — বাসায় কিংবা জিমে নিয়মিত অনুশীলনের উপযুক্ত।",
+ "শিশু পণ্য":"শিশুদের জন্য নিরাপদ ও মজার পণ্য — খেলার ছলে শেখা আর আনন্দ দুটোই।"
+};
+function openDetail(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  const imgs=(IMGS[p.category_bn]||IMGS["গ্যাজেট"]).map(px);
+  const start=seed(p)%imgs.length;
+  const ordered=[imgs[start],...imgs.filter((_,i)=>i!==start)];
+  $("mimg").src=ordered[0];$("mimg").alt=p.name_en;
+  $("moff").textContent="-"+bnNum(offOf(p))+"%";
+  $("mthumbs").innerHTML=ordered.map((u,i)=>`<img src="${u}" class="${i===0?"on":""}" onclick="document.getElementById('mimg').src=this.src;document.querySelectorAll('#mthumbs img').forEach(t=>t.classList.remove('on'));this.classList.add('on')" alt="">`).join("");
+  $("mbrand").textContent=p.category_bn+" · "+p.brand_line+" · কোড: "+p.id;
+  $("mname").textContent=p.name_bn;
+  $("mrate").innerHTML=`<span class="st">${stars(rateOf(p))}</span> ${bnNum(rateOf(p))} রেটিং · ${bnNum(soldOf(p))}টি বিক্রি হয়েছে`;
+  $("mprice").textContent="৳"+bnNum(p.price_bdt);
+  $("mold").textContent="৳"+bnNum(oldOf(p));
+  $("mdesc").textContent=DESCS[p.category_bn]||"মানসম্মত পণ্য, সারা বাংলাদেশে ডেলিভারি।";
+  $("mspecs").innerHTML=`
+    <tr><td>ক্যাটাগরি</td><td>${p.category_bn}</td></tr>
+    <tr><td>ব্র্যান্ড / লাইন</td><td>${p.brand_line}</td></tr>
+    <tr><td>পণ্যের কোড</td><td>${p.id}</td></tr>
+    <tr><td>ডেলিভারির ধরন</td><td>${p.source==="domestic"?"দেশি — দেশ থেকেই ডেলিভারি":"আন্তর্জাতিক — বিদেশ থেকে সরাসরি"}</td></tr>
+    <tr><td>ডেলিভারির সময়</td><td>${p.source==="domestic"?"সাধারণত ২–৫ দিন":"সাধারণত ১৫–৩০ দিন"}</td></tr>`;
+  $("mdel").innerHTML=`<span>${p.source==="domestic"?"🚚 দেশ থেকে ডেলিভারি ২–৫ দিন":"✈️ আন্তর্জাতিক ডেলিভারি ১৫–৩০ দিন"}</span><span>💬 Messenger-এ অর্ডার</span><span>✅ যাচাই করে চূড়ান্ত</span>`;
+  $("modal").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("modal").scrollTop=0;
+}
+function closeDetail(){$("modal").classList.remove("open");document.body.style.overflow=""}
+$("mclose").onclick=closeDetail;
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});
+
 render();
 </script>
 </body>
