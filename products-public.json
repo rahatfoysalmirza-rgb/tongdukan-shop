@@ -1,27 +1,85 @@
 [
   {
     "code": "TD-1003",
-    "name": "MOONDROP Space Travel 2 ANC True Wireless Earbuds",
-    "price": 5810,
+    "name": "MOONDROP Space Travel 2 earphone HiFi Noise-Canceling TWS wiress Bluetooth 6.0 ANC Low-latency Game Mode SBC/AAC gaming headset",
+    "price": 5790,
     "images": [
-      "https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg"
+      "images/td-1003-1.jpg",
+      "images/td-1003-2.jpg",
+      "images/td-1003-3.jpg",
+      "images/td-1003-4.jpg",
+      "images/td-1003-5.jpg",
+      "images/td-1003-6.jpg",
+      "images/td-1003-7.jpg",
+      "images/td-1003-8.jpg",
+      "images/td-1003-9.jpg",
+      "images/td-1003-10.jpg",
+      "images/td-1003-11.jpg",
+      "images/td-1003-12.jpg"
     ],
-    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg",
+    "img": "images/td-1003-1.jpg",
     "video": "",
     "specs": [
-      "Bluetooth 6.0 TWS, hybrid ANC up to -45dB",
-      "13mm dynamic driver, SBC/AAC",
-      "55ms low-latency game mode",
-      "Dual-device connection, app EQ",
-      "Case 380mAh, up to 24h total playback (ANC off)",
-      "IPX5, USB-C, 4.2g per earbud"
+      "Brand Name: MOONDROP",
+      "Style: Wired in-ear headphones",
+      "Vocalism Principle: Dynamic",
+      "Origin: Mainland China",
+      "Audio latency: 30",
+      "Material: Plastic",
+      "Speaker maximum output power: 1mW",
+      "High-concerned chemical: None",
+      "whether electrical: Yes",
+      "Communication: Wired",
+      "Volume Control: Yes",
+      "Charging Time: 2.5",
+      "Control Method: Others",
+      "Category: Earphones & Headphones",
+      "Department: Unisex-adult",
+      "Active Noise-Cancellation: Yes",
+      "Sound Isolating: no",
+      "Waterproof: No",
+      "Wireless Type: Bluetooth",
+      "Control Button: Yes",
+      "Is wireless: Yes",
+      "NFC Technology: no",
+      "Charging Method: cable"
     ],
-    "desc": "গান, গেম ও কলের জন্য premium ANC earbuds।",
+    "desc": "Product Information Product Name: MOONDROP Space Travel 2 Model: MD-TWS-046 Bluetooth Version: 6.0 Bluetooth Range: 10 Meters (Open Environment) Codec: SBC/AAC Distribution Profile: A2DP/AVRCP/HFP/HSP Battery Capacity: Earphone: 3.7V/35mAh Charging Case: 3.7V/380mAh Battery Life: Earphone: About 7 Hours (AAC) Charging Case: About 24 Hours (AAC) Input: 5V - 1A Output: 5V-0.25A Package List： SPACE TRAVEL 2, Charging Cable, Eartips(S, M, L), Manual, After-service Card,Guidance Card,Service Card, Certificate 【 Larger Dynamic Lower Distortion 】The 13mm dynamic driver consists of a composite flexible suspension diaphragm with a Beryllium-plated dome, offering excellent treble extension and fine detail, with exceptional bass and superior low distortion. 【 Single Feedforward withLossless Sound Quality Wide-band ANC 】SPACETRAVEL2 abandons feedback noise cancellation, adopting a single feedforward solution that is more difficult to adjust, and without any negative effect. After repeated tuning and careful adjustment by skilled acoustic engineers,the combination of updated software and a new domestic SOC chip with stronger computing power achieves a natural in-depth wide-band ANC, without any negative effect on the playback sound quality of TWS. 【 Built-in NPU Hardware-level Al Noise Canceling 】SPACE TRAVEL 2 features a built-in Neuron Processor Unit (NPU) core and is equipped with an Al ENC (Environmental Noise Cancellation) algorithm that has been extensively trained and optimized. Compared to traditional ENC algorithms, this advanced technology effectively eliminates noise while enhancing the clarity of vocal sounds. 【 55ms Low-latency Game Mode 】 SPACE TRAVEL 2 allows easy switching of dual connectionmodes.In addition to the music mode, users can switch to gamemode by tapping the touch faceplate four times. In game mode , the signal transmission delay is as low as 55ms, providing amore comfortable game experience . 【 One-button EQ Setting 】 SPACE TRAVEL 2 adds one-button E",
     "variants": [
       {
-        "name": "Space Travel 2 Black",
-        "price": 5810,
-        "img": "https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg",
+        "name": "14:366#Black-Magnetic case",
+        "price": 6550,
+        "img": "images/td-1003-7.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "14:175#White-Magnetic case",
+        "price": 6550,
+        "img": "images/td-1003-8.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "14:173#Black with case",
+        "price": 6800,
+        "img": "images/td-1003-9.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "14:29#White with case",
+        "price": 6800,
+        "img": "images/td-1003-10.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "14:193#Space Travel2 Black",
+        "price": 5790,
+        "img": "images/td-1003-11.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "14:10#Space Travel2 White",
+        "price": 5790,
+        "img": "images/td-1003-12.jpg",
         "in_stock": true
       }
     ],
@@ -29,27 +87,64 @@
   },
   {
     "code": "TD-1004",
-    "name": "Baseus 6-in-1 GaN Travel Adapter 45W",
-    "price": 5860,
+    "name": "【NEW】Baseus 6-IN-1 GaN Phone Charger Universal Travel Adapter 45W/70W Retractable Cable 2AC Socket EU/UK/US Plug USB Charger",
+    "price": 5670,
     "images": [
-      "https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg"
+      "images/td-1004-1.jpg",
+      "images/td-1004-2.jpg",
+      "images/td-1004-3.jpg",
+      "images/td-1004-4.jpg",
+      "images/td-1004-5.jpg",
+      "images/td-1004-6.jpg",
+      "images/td-1004-7.jpg",
+      "images/td-1004-8.jpg",
+      "images/td-1004-9.jpg"
     ],
-    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg",
+    "img": "images/td-1004-1.jpg",
     "video": "",
     "specs": [
-      "GaN 45W, retractable USB-C cable",
-      "EU/UK/US/AU plugs, 200+ countries",
-      "1 universal AC + 1 Type-A socket",
-      "USB-C 15W + 2x USB-A 12W ports",
-      "PD/QC/AFC/FCP fast-charge protocols",
-      "Not a voltage converter"
+      "Brand Name: BASEUS",
+      "Certification: RoHs",
+      "Certification: UL",
+      "Certification: RoHS",
+      "Certification: FCC",
+      "Certification: EMC",
+      "Certification: CE",
+      "Origin: Mainland China",
+      "Output Interface: 2 A Ports",
+      "Output Interface: 2 C Ports",
+      "High-concerned chemical: None",
+      "Applied Fast Charge Protocols: Samsung Adaptive Fast Charge",
+      "Applied Fast Charge Protocols: Huawei FCP",
+      "Applied Fast Charge Protocols: USB PD",
+      "Applied Fast Charge Protocols: Other",
+      "Applied Fast Charge Protocols: BC1.2",
+      "Applied Fast Charge Protocols: Qualcomm Quick Charge",
+      "Applied Fast Charge Protocols: Huawei Quick Charge",
+      "GaN: Yes",
+      "Max. Output Power: 45W",
+      "Isitwithchargingcable: Yes",
+      "Type: Universal Charger",
+      "Power Source: A.C. Source"
     ],
-    "desc": "ভ্রমণের জন্য compact 6-in-1 travel adapter ও charger। এটি voltage converter নয়।",
+    "desc": "Baseus PicoGo AG11 Universal Travel Adapter with Retractable Cable 2AC+2U+2C 45W ----------------------------------------------------- Tangle-Free Power for Every Journey • Made with GaN Material: Safer and more efficient charging. • 6-in-1 Design: Elegant, small and compact, travel lighter. • 45W MAX: Enjoy effortless fast charging anywhere you go. • Built-in Durable Braided Cable: Retractable and convenient. • Charge Up to 6 Devices at Once: More efficient charging. 4 Types of Plugs to Work in 200+ Countries and Regions The EU plug works with all Type-C outlets. Please notice that Type K and M plugs are not accepted. Built-to-Last Braided Retractable Cable • Reinforced: Connectors for enhanced bend resistance and durability. • High-density: Nylon Braided to Resist Wear and Tear. Charge Multiple Devices at the Same Time Compact and Portable for Effortless Travel Cruise Approved - Non Surge Smaller. Travel Lighter. 45W Fast Charging with USB-C Cable Safety Guaranteed with Multiple Protections • 2x10A Overload Fuses • Over-power Protection • Over-voltage Protection • Short-circuit Protection • Cruise Friendly • Fireproof PC Material • Overheating Protection • Shock-Resistant 6-in-1 Design All you need to carry is this one compact yet powerful adapter. Universal Charging Dual 100-250V AC Compatible All USB Devices Supports max. power 1250W at 125V AC, 10A in US and 2500W at 250V AC, 10A in EU. ! Note that it&#x27;s not a voltage converter. Single-Port Output • Retractable Charging Cable USB-C1: 45W MAX • USB-C2: 15W MAX • USB-A1: 12W MAX • USB-A2: 12W MAX Two-Port Output • Retractable Charging Cable USB-C1+USB-C2: 20W+15W MAX • Retractable Charging Cable USB-C1+USB-A2: 20W+15W MAX • Retractable Charging Cable USB-C1+USB-A1: 20W+15W MAX • USB-C2+USB-A1: 15W MAX • USB-C2+USB-A2: 15W MAX Three-Port Output • Retractable Charging Cable USB-C1+(USB-C2+USB-A1): 20W+15W • Retractable Charging Cable USB-C1+(USB-C2+USB-A2): 20W+15W • (USB-C2+USB-A2+USB-A1): 15W Four-Port Output",
     "variants": [
       {
-        "name": "45W Black",
-        "price": 5860,
-        "img": "https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg",
+        "name": "200007763:201336100;200009208:201447567#45W Black",
+        "price": 5670,
+        "img": "images/td-1004-7.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "200007763:201336100;200009208:201447568#70W Black",
+        "price": 6440,
+        "img": "images/td-1004-8.jpg",
+        "in_stock": true
+      },
+      {
+        "name": "200007763:201336100;200009208:201447570#70W Off-White",
+        "price": 6440,
+        "img": "images/td-1004-9.jpg",
         "in_stock": true
       }
     ],
