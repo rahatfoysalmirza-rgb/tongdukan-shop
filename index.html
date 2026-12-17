@@ -28,7 +28,7 @@ button{background:#f85606;color:#fff;border:0;padding:13px;width:100%;border-rad
 <div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">✕ বন্ধ</button>
 <div class="cols"><div id="mmedia"><img id="mimg" alt=""></div><div>
 <h2 id="mname"></h2><p class="code" id="mcode"></p><div class="price" id="mprice"></div>
-<ul id="mspecs"></ul><p id="mdesc"></p>
+<div id="mthumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div><label id="mvarwrap" style="display:none">Variant<select id="mvariant" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"></select></label><ul id="mspecs"></ul><p id="mdesc"></p>
 <h3>অর্ডার করুন</h3>
 <form id="orderForm">
 <input name="customer_name" required placeholder="আপনার নাম">
@@ -42,8 +42,8 @@ button{background:#f85606;color:#fff;border:0;padding:13px;width:100%;border-rad
 <script>
 // Public catalog only: no supplier links, no supplier cost.
 const PRODUCTS=[
-{code:"TD-1003",name:"MOONDROP Space Travel 2 ANC True Wireless Earbuds",price:5810,img:"https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg",delivery:"আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে",specs:["Bluetooth 6.0, ANC","13mm dynamic driver","55ms low-latency gaming mode","Case সহ প্রায় ২৪ ঘণ্টা playback","IPX5, USB-C"],desc:"গান, গেম ও কলের জন্য premium ANC earbuds।"},
-{code:"TD-1004",name:"Baseus 6-in-1 GaN Travel Adapter 45W",price:5860,img:"https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg",delivery:"আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে",specs:["GaN fast charging 45W","Retractable USB-C cable","EU / UK / US plug","200+ দেশে ব্যবহারযোগ্য","Phone, tablet ও USB-C laptop charging"],desc:"ভ্রমণের জন্য compact 6-in-1 travel adapter ও charger। এটি voltage converter নয়।"},
+{code:"TD-1003",name:"MOONDROP Space Travel 2 ANC True Wireless Earbuds",price:5810,images:["https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg"],variants:[{name:"Space Travel 2 Black",price:5810,in_stock:true}],img:"https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg",delivery:"আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে",specs:["Bluetooth 6.0, ANC","13mm dynamic driver","55ms low-latency gaming mode","Case সহ প্রায় ২৪ ঘণ্টা playback","IPX5, USB-C"],desc:"গান, গেম ও কলের জন্য premium ANC earbuds।"},
+{code:"TD-1004",name:"Baseus 6-in-1 GaN Travel Adapter 45W",price:5860,images:["https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg"],variants:[{name:"45W Black",price:5860,in_stock:true}],img:"https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg",delivery:"আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে",specs:["GaN fast charging 45W","Retractable USB-C cable","EU / UK / US plug","200+ দেশে ব্যবহারযোগ্য","Phone, tablet ও USB-C laptop charging"],desc:"ভ্রমণের জন্য compact 6-in-1 travel adapter ও charger। এটি voltage converter নয়।"},
 {"code": "TD-1005", "name": "UGREEN 100W GaN Charger", "price": 10016, "icon": "⚡", "delivery": "আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে", "specs": ["100W GaN fast charging", "USB-C / USB-A multi-port", "Laptop, phone ও tablet charging"], "desc": "শক্তিশালী 100W GaN charger — laptop থেকে phone সব একটিতেই।"},
 {"code": "TD-1006", "name": "Baseus 140W GaN Charger", "price": 8987, "icon": "⚡", "delivery": "আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে", "specs": ["140W GaN fast charging", "Multi-port USB-C / USB-A", "High-power laptop charging"], "desc": "140W high-power GaN charger, একসাথে একাধিক device-এর জন্য।"},
 {"code": "TD-1007", "name": "Baseus 45W Fast Charger", "price": 4467, "icon": "🔌", "delivery": "আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে", "specs": ["45W fast charging", "USB-C output", "Phone ও tablet-এর জন্য"], "desc": "দৈনন্দিন ব্যবহারের জন্য compact 45W fast charger।"},
@@ -73,7 +73,13 @@ function render(list){document.getElementById("grid").innerHTML=list.map((p,i)=>
 <div class="price">${fmt(p.price)}</div><div class="meta">${p.delivery}</div>
 <button>বিস্তারিত ও অর্ডার</button></div></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";}
 function openProduct(code){current=PRODUCTS.find(p=>p.code===code);
-mmedia.innerHTML=current.img?`<img src="${current.img}" alt="${current.name}">`:`<div class="tile">${current.icon}<span>${current.name.split(" ")[0].toUpperCase()}</span></div>`;mname.textContent=current.name;
+const imgs=current.images&&current.images.length?current.images:(current.img?[current.img]:[]);
+mmedia.innerHTML=imgs.length?`<img id="mmain" src="${imgs[0]}" alt="${current.name}">`:`<div class="tile">${current.icon}<span>${current.name.split(" ")[0].toUpperCase()}</span></div>`;
+mthumbs.innerHTML=imgs.map(u=>`<img src="${u}" onclick="document.getElementById('mmain').src=this.src" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer">`).join("");
+const vars=current.variants||[];mvarwrap.style.display=vars.length?"block":"none";
+mvariant.innerHTML=vars.map((v,i)=>`<option value="${i}" ${v.in_stock===false?"disabled":""}>${v.name}${v.in_stock===false?" (stock নেই)":""}</option>`).join("");
+mvariant.onchange=()=>{const v=vars[mvariant.value];if(!v)return;mprice.textContent=fmt(v.price);if(v.img&&document.getElementById('mmain'))document.getElementById('mmain').src=v.img;};
+mname.textContent=current.name;
 mcode.textContent="পণ্য কোড: "+current.code;mprice.textContent=fmt(current.price);
 mspecs.innerHTML=current.specs.map(s=>`<li>${s}</li>`).join("");mdesc.textContent=current.desc;
 modal.style.display="block";}
@@ -82,7 +88,7 @@ modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 q.addEventListener("input",e=>{const v=e.target.value.toLowerCase();render(PRODUCTS.filter(p=>(p.name+p.code).toLowerCase().includes(v)))});
 orderForm.addEventListener("submit",async e=>{e.preventDefault();msg.textContent="পাঠানো হচ্ছে…";
 const fd=new FormData(orderForm);fd.append("_subject","টঙ দোকান নতুন অর্ডার "+current.code);
-fd.append("product_code",current.code);fd.append("product_name",current.name);fd.append("selling_price_bdt",current.price);
+fd.append("product_code",current.code);fd.append("product_name",current.name);const selVar=(current.variants||[])[document.getElementById("mvariant").value];fd.append("variant",selVar?selVar.name:"");fd.append("selling_price_bdt",selVar?selVar.price:current.price);
 try{const r=await fetch("https://formsubmit.co/ajax/support@tongdukan.com",{method:"POST",headers:{Accept:"application/json"},body:fd});
 msg.textContent=r.ok?"অর্ডার পাঠানো হয়েছে। আমরা ফোনে যোগাযোগ করব।":"পাঠানো যায়নি, আবার চেষ্টা করুন।";}
 catch(_){msg.textContent="পাঠানো যায়নি, আবার চেষ্টা করুন।";}});

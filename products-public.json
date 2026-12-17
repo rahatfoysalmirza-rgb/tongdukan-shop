@@ -1,0 +1,58 @@
+[
+  {
+    "code": "TD-1003",
+    "name": "MOONDROP Space Travel 2 ANC True Wireless Earbuds",
+    "price": 5810,
+    "images": [
+      "https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg"
+    ],
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg",
+    "video": "",
+    "specs": [
+      "Bluetooth 6.0 TWS, hybrid ANC up to -45dB",
+      "13mm dynamic driver, SBC/AAC",
+      "55ms low-latency game mode",
+      "Dual-device connection, app EQ",
+      "Case 380mAh, up to 24h total playback (ANC off)",
+      "IPX5, USB-C, 4.2g per earbud"
+    ],
+    "desc": "গান, গেম ও কলের জন্য premium ANC earbuds।",
+    "variants": [
+      {
+        "name": "Space Travel 2 Black",
+        "price": 5810,
+        "img": "https://ae-pic-a1.aliexpress-media.com/kf/S49bd325c28e24222859b340af7559796K.jpg",
+        "in_stock": true
+      }
+    ],
+    "delivery": "আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে"
+  },
+  {
+    "code": "TD-1004",
+    "name": "Baseus 6-in-1 GaN Travel Adapter 45W",
+    "price": 5860,
+    "images": [
+      "https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg"
+    ],
+    "img": "https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg",
+    "video": "",
+    "specs": [
+      "GaN 45W, retractable USB-C cable",
+      "EU/UK/US/AU plugs, 200+ countries",
+      "1 universal AC + 1 Type-A socket",
+      "USB-C 15W + 2x USB-A 12W ports",
+      "PD/QC/AFC/FCP fast-charge protocols",
+      "Not a voltage converter"
+    ],
+    "desc": "ভ্রমণের জন্য compact 6-in-1 travel adapter ও charger। এটি voltage converter নয়।",
+    "variants": [
+      {
+        "name": "45W Black",
+        "price": 5860,
+        "img": "https://ae-pic-a1.aliexpress-media.com/kf/S2b43872e4eb84aba88d6e115f550a770o.jpg",
+        "in_stock": true
+      }
+    ],
+    "delivery": "আনুমানিক ডেলিভারি অর্ডারের সময় নিশ্চিত করা হবে"
+  }
+]
