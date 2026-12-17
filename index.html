@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>টঙ দোকান — অনলাইন শপ</title>
+<meta name="description" content="টঙ দোকান অনলাইন শপ — জুতা, ঘড়ি, গ্যাজেট, ফ্যাশন, হোম, বিউটি। আমরা ছিলাম, আছি, থাকবো।">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--gold:#fbbf24;--green:#22c55e;--mut:#94a3b8}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;margin:0;background:var(--bg);color:#fff}
+header,section{padding:20px;max-width:1200px;margin:auto}
+h1{margin:0;font-size:34px}.tag{color:var(--gold);font-weight:600}
+.note{background:#78350f;border:1px solid #b45309;padding:14px 16px;border-radius:12px;line-height:1.6}
+.controls{display:flex;flex-wrap:wrap;gap:10px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
+.controls input,.controls select{padding:11px 14px;border-radius:10px;border:1px solid #334155;background:var(--card);color:#fff;font-size:15px}
+.controls input{flex:1;min-width:180px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid #334155;background:var(--card);color:#fff;cursor:pointer;font-size:14px}
+.chip.on{background:var(--gold);color:#111;font-weight:700;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.thumb{height:110px;border-radius:12px;background:linear-gradient(135deg,#334155,#0ea5e9 55%,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:rgba(255,255,255,.9)}
+.cat{color:var(--mut);font-size:13px}.name{font-weight:600;line-height:1.45}
+.price{font-size:23px;color:var(--gold);font-weight:800}
+.badge{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700}
+.dom{background:#14532d;color:#86efac}.intl{background:#1e3a8a;color:#93c5fd}
+.del{color:var(--mut);font-size:13px}.code{color:#64748b;font-size:12px}
+.ask{margin-top:auto;text-align:center;background:var(--green);color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:700}
+.count{color:var(--mut);margin:4px 0 12px}
+.more{display:block;margin:22px auto;padding:13px 34px;border:0;border-radius:12px;background:var(--gold);font-weight:800;font-size:16px;cursor:pointer}
+footer{color:var(--mut);padding:24px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>টঙ দোকান</h1>
+  <p class="tag">আমরা ছিলাম, আছি, থাকবো।</p>
+  <p>জুতা, ঘড়ি, গ্যাজেট, ফ্যাশন, হোম ও কিচেন, বিউটি — সব এক জায়গায়, সারা বাংলাদেশে অর্ডার।</p>
+  <p class="note">⚠️ <b>নমুনা ক্যাটালগ:</b> এই ৫০০ পণ্যের তালিকা ও দাম এখন নমুনা হিসেবে সাজানো। আসল supplier-এর দাম, মজুত ও ডেলিভারি যাচাই শেষ না হওয়া পর্যন্ত অর্ডার নেওয়া হবে না। দেশি dropshipping পণ্য দেশ থেকেই ডেলিভারি (সাধারণত ২–৫ দিন), আন্তর্জাতিক পণ্য বিদেশ থেকে আসবে (সাধারণত ১৫–৩০ দিন)।<br>
+  <span lang="en">Sample catalog: 500 listings with sample prices, pending supplier verification (price, stock, delivery) before orders are taken.</span></p>
+</header>
+<section>
+  <div class="controls">
+    <input id="q" type="search" placeholder="পণ্য খুঁজুন… যেমন: জুতা, ঘড়ি, earbuds">
+    <select id="src">
+      <option value="">সব ধরনের ডেলিভারি</option>
+      <option value="domestic">দেশি — দেশ থেকে ডেলিভারি</option>
+      <option value="international">আন্তর্জাতিক — বিদেশ থেকে</option>
+    </select>
+    <select id="sort">
+      <option value="">সাজানো: সাধারণ</option>
+      <option value="low">দাম: কম থেকে বেশি</option>
+      <option value="high">দাম: বেশি থেকে কম</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more">আরও দেখুন</button>
+</section>
+<section>
+  <h2>কীভাবে অর্ডার করবেন</h2>
+  <ol>
+    <li>পণ্য বেছে পণ্যের কোডসহ WhatsApp/Messenger-এ মেসেজ করুন</li>
+    <li>আমরা supplier-এর কাছে দাম ও মজুত যাচাই করে নিশ্চিত করব</li>
+    <li>দাম ও ডেলিভারির সময় নিশ্চিত হলেই অর্ডার চূড়ান্ত হবে</li>
+  </ol>
+</section>
+<footer>টঙ দোকান · facebook.com/Tongdukans<br>দাম ও মজুত supplier যাচাইয়ের পর চূড়ান্ত হবে।</footer>
+<script src="products.js"></script>
+<script>
+const BN="০১২৩৪৫৬৭৮৯";
+const bnNum=n=>String(n).replace(/\d/g,d=>BN[d]).replace(/\B(?=(\d{3})+(?!\d))/g,",");
+const cats=[...new Set(PRODUCTS.map(p=>p.category_bn))];
+let cat="",shown=60;
+const chips=document.getElementById("chips");
+function chip(label,val){const b=document.createElement("button");b.className="chip"+(cat===val?" on":"");b.textContent=label;b.onclick=()=>{cat=val;shown=60;render()};return b}
+function filtered(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const src=document.getElementById("src").value,sort=document.getElementById("sort").value;
+  let list=PRODUCTS.filter(p=>(!cat||p.category_bn===cat)&&(!src||p.source===src)&&(!q||(p.name_bn+" "+p.name_en+" "+p.category_bn+" "+p.category_en+" "+p.id).toLowerCase().includes(q)));
+  if(sort==="low")list=[...list].sort((a,b)=>a.price_bdt-b.price_bdt);
+  if(sort==="high")list=[...list].sort((a,b)=>b.price_bdt-a.price_bdt);
+  return list;
+}
+function render(){
+  chips.innerHTML="";chips.appendChild(chip("সব ক্যাটাগরি ("+bnNum(PRODUCTS.length)+")",""));
+  cats.forEach(c=>chips.appendChild(chip(c+" ("+bnNum(PRODUCTS.filter(p=>p.category_bn===c).length)+")",c)));
+  const list=filtered();
+  document.getElementById("count").textContent=bnNum(list.length)+"টি পণ্য পাওয়া গেছে";
+  document.getElementById("grid").innerHTML=list.slice(0,shown).map(p=>`
+    <article class="card">
+      <div class="thumb">${p.category_bn.slice(0,2)}</div>
+      <div class="cat">${p.category_bn} · ${p.brand_line}</div>
+      <div class="name">${p.name_bn}</div>
+      <span class="badge ${p.source==="domestic"?"dom":"intl"}">${p.source==="domestic"?"দেশি ডেলিভারি":"আন্তর্জাতিক"}</span>
+      <div class="price">৳${bnNum(p.price_bdt)}</div>
+      <div class="del">${p.delivery_bn}</div>
+      <div class="code">কোড: ${p.id} · নমুনা দাম, যাচাই বাকি</div>
+      <a class="ask" href="https://facebook.com/Tongdukans" target="_blank" rel="noopener">জিজ্ঞাসা করুন</a>
+    </article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+  document.getElementById("more").style.display=list.length>shown?"block":"none";
+}
+["q","src","sort"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{shown=60;render()}));
+document.getElementById("more").onclick=()=>{shown+=60;render()};
+render();
+</script>
+</body>
+</html>
