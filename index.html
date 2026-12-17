@@ -2,26 +2,26 @@
 <title>টঙ দোকান — যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা</title>
 <meta name="description" content="টঙ দোকান — যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা। Unique branded gadget, সারা বাংলাদেশে ডেলিভারি।">
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f4f6;color:#1c1c1e}
-header{background:linear-gradient(135deg,#f85606,#ff7a1a);color:#fff;padding:18px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.wrap{max-width:1180px;margin:auto;padding:16px}.brand{font-size:30px;font-weight:900}.slogan{opacity:.95;margin-top:2px}
-.search{width:100%;padding:13px 16px;border:0;border-radius:999px;margin-top:14px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);cursor:pointer}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f7f7f8;color:#111}
+header{background:#fff;color:#111;padding:14px 16px;border-bottom:1px solid #eee;position:sticky;top:0;z-index:5;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+.wrap{max-width:1240px;margin:auto;padding:20px 16px}.brand{font-size:28px;font-weight:900;letter-spacing:.02em}.slogan{color:#f5a623;margin-top:2px;font-size:14px}
+.search{width:100%;padding:14px 18px;border:2px solid #111;border-radius:999px;margin-top:14px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.06);cursor:pointer;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee;display:block}
-.tile{width:100%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#fff3e8,#ffe3cf);font-size:84px}.tile span{font-size:15px;font-weight:800;color:#b34a00;letter-spacing:.04em}.sheet .tile{border-radius:14px}
-.body{padding:14px}.name{font-weight:700;line-height:1.35;min-height:44px}.code{color:#777;font-size:13px}
-.price{color:#f85606;font-size:26px;font-weight:900;margin:8px 0}.meta{color:#555;font-size:14px}
-button{background:#f85606;color:#fff;border:0;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;overflow:auto;padding:16px}
-.sheet{background:#fff;max-width:920px;margin:24px auto;border-radius:18px;padding:18px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.cols{grid-template-columns:1fr}}
-.sheet img{width:100%;border-radius:14px}input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
-.close{float:right;background:#eee;color:#222;width:auto;padding:8px 14px}footer{text-align:center;color:#666;padding:28px 16px}
+.body{padding:14px}.name{font-weight:700;line-height:1.35;min-height:44px;font-size:15px}.code{color:#888;font-size:12px}
+.price{color:#e65100;font-size:24px;font-weight:900;margin:8px 0}.meta{color:#666;font-size:13px}
+button{background:#ff6a00;color:#fff;border:0;padding:12px;width:100%;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;overflow:auto;padding:16px}
+.sheet{background:#fff;max-width:940px;margin:24px auto;border-radius:20px;padding:20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}@media(max-width:700px){.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.sheet img{width:100%;border-radius:14px}input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.close{float:right;background:#eee;color:#222;width:auto;padding:8px 14px}footer{text-align:center;color:#666;padding:32px 16px;background:#0f1115;color:#ccc;margin-top:30px}
+.hero{background:linear-gradient(135deg,#0f1115,#2a1600);color:#fff;border-radius:20px;padding:28px;margin-bottom:20px}.hero h1{margin:0 0 8px;font-size:32px}
 </style></head><body>
 <header><div class="wrap" style="padding:0"><div class="brand"><img src="logo.jpg" alt="টঙ দোকান" style="height:48px;border-radius:50%;vertical-align:middle"> টঙ দোকান</div><div class="slogan" data-en="Your trusted destination for every legal product" data-bn="যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা">Your trusted destination for every legal product</div><button id="langBtn" onclick="toggleLang()" style="width:auto;padding:8px 16px;border-radius:999px;background:#fff;color:#f85606;margin-top:10px">বাংলা</button>
 <input class="search" id="q" placeholder="Search products…" data-en-ph="Search products…" data-bn-ph="পণ্য খুঁজুন…"><button id="cartBtn" onclick="openCart()" style="margin-top:10px;background:#fff;color:#f85606">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
-<main class="wrap"><h1>Unique Branded Gadgets</h1><p>Premium branded chargers, power banks, earbuds and gadgets, delivered across Bangladesh.</p>
+<main class="wrap"><div style="background:#fff3e8;border-radius:12px;padding:14px;margin-bottom:14px;color:#0a7a2f;font-weight:700">✓ Cash on delivery available &nbsp; ✓ Delivery across Bangladesh</div><div class="hero"><h1>Unique Branded Gadgets</h1><p>Premium chargers, power banks, earbuds & gadgets — delivered across Bangladesh.</p></div>
 <nav style="display:flex;gap:8px;overflow:auto;padding:12px 0"><button onclick="filterCat('all')" style="width:auto;padding:9px 16px;border-radius:999px">সব</button><button onclick="filterCat('earbuds')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">🎧 Earbuds</button><button onclick="filterCat('charger')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">⚡ Charger</button><button onclick="filterCat('powerbank')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">🔋 Power Bank</button><button onclick="filterCat('watch')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">⌚ Smart Watch</button><button onclick="filterCat('cable')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">🔗 Cable</button><button onclick="filterCat('gadget')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">📷 Gadget</button></nav><div class="grid" id="grid"></div></main>
 <footer>Tong Dukan — Your trusted destination for every legal product<br>We will call to confirm your order. Delivery time will be shared per product.</footer>
 
@@ -85,4 +85,4 @@ cartForm.addEventListener('submit',async e=>{e.preventDefault();if(!cart.length)
 saveCart();
 </script><script src="bd-geo.js"></script><script>
 document.querySelectorAll('form').forEach(f=>{const d=f.querySelector('.geo-district'),u=f.querySelector('.geo-upazila'),n=f.querySelector('.geo-union');if(!d)return;d.innerHTML='<option value="">Select district</option>'+BD_GEO.map((x,i)=>`<option value="${x[0]}" data-i="${i}">${x[0]} (${x[1]})</option>`).join('');d.onchange=()=>{const i=d.selectedOptions[0].dataset.i;u.innerHTML='<option value="">উপSelect district</option>'+(i!==undefined?BD_GEO[i][2].map((y,j)=>`<option value="${y[0]}" data-i="${i}" data-j="${j}">${y[0]} (${y[1]})</option>`).join(''):'');n.innerHTML='<option value="">Select union</option>'};u.onchange=()=>{const o=u.selectedOptions[0];n.innerHTML='<option value="">Select union</option>'+(o.dataset.i!==undefined?BD_GEO[o.dataset.i][2][o.dataset.j][2].map(z=>`<option value="${z[0]}">${z[0]} (${z[1]})</option>`).join(''):'')}});
-</script></body></html>
+</script><nav style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px;z-index:10;font-size:13px"><a href="#" style="color:#e65100;text-decoration:none">🏠<br>Home</a><a href="#grid" style="color:#111;text-decoration:none">☰<br>Categories</a><a href="#" onclick="openCart();return false" style="color:#111;text-decoration:none">🛒<br>Cart</a></nav><div style="height:70px"></div></body></html>
