@@ -43,7 +43,7 @@ button{background:#ff6a00;color:#fff;border:0;padding:12px;width:100%;border-rad
 <label>Quantity<input type="number" name="quantity" value="1" min="1"></label>
 <button type="submit" style="border-radius:999px">Confirm Order</button><p id="msg"></p>
 </form></div>
-<div style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:10px 14px;display:flex;gap:10px;z-index:25"><button onclick="addToCart(current.code,(current.variants||[])[document.getElementById('mvariant').value],this)" style="flex:1;background:#fff;color:#111;border:1.5px solid #111;border-radius:999px">Add to Cart</button><button onclick="document.getElementById('orderTitle').scrollIntoView({behavior:'smooth'})" style="flex:2;border-radius:999px">Order Now</button><button onclick="shareProduct(currentCode,currentName)" style="flex:none;padding:14px">↗ Share</button></div>
+<div style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:10px 14px;display:flex;gap:10px;z-index:25"><button onclick="addToCart(current.code,(current.variants||[])[document.getElementById('mvariant').value],this)" style="flex:1;background:#fff;color:#111;border:1.5px solid #111;border-radius:999px">Add to Cart</button><button onclick="document.getElementById('orderTitle').scrollIntoView({behavior:'smooth'})" style="flex:2;border-radius:999px">Order Now</button></div>
 </div></div>
 
 <script>
