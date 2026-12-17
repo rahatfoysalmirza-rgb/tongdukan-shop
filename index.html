@@ -20,7 +20,7 @@ button{background:#f85606;color:#fff;border:0;padding:13px;width:100%;border-rad
 .close{float:right;background:#eee;color:#222;width:auto;padding:8px 14px}footer{text-align:center;color:#666;padding:28px 16px}
 </style></head><body>
 <header><div class="wrap" style="padding:0"><div class="brand"><img src="logo.jpg" alt="টঙ দোকান" style="height:48px;border-radius:50%;vertical-align:middle"> টঙ দোকান</div><div class="slogan">যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা</div>
-<input class="search" id="q" placeholder="পণ্য খুঁজুন…"></div></header>
+<input class="search" id="q" placeholder="পণ্য খুঁজুন…"><button id="cartBtn" onclick="openCart()" style="margin-top:10px;background:#fff;color:#f85606">🛒 কার্ট (<span id="cartCount">0</span>)</button></div></header>
 <main class="wrap"><h1>Unique Branded Gadget</h1><p>বাংলাদেশে কম পাওয়া যায় এমন ভালো ব্র্যান্ডের charger, powerbank, earbuds ও gadget।</p>
 <div class="grid" id="grid"></div></main>
 <footer>টঙ দোকান — যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা<br>অর্ডারের পর ফোনে যোগাযোগ করে নিশ্চিত করা হবে। ডেলিভারি সময় পণ্যভেদে জানানো হবে।</footer>
@@ -29,7 +29,7 @@ button{background:#f85606;color:#fff;border:0;padding:13px;width:100%;border-rad
 <div class="cols"><div id="mmedia"><img id="mimg" alt=""></div><div>
 <h2 id="mname"></h2><p class="code" id="mcode"></p><div class="price" id="mprice"></div>
 <div id="mthumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div><label id="mvarwrap" style="display:none">Variant<select id="mvariant" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"></select></label><ul id="mspecs"></ul><p id="mdesc"></p>
-<h3>অর্ডার করুন</h3>
+<button onclick="addToCart(current.code,(current.variants||[])[document.getElementById('mvariant').value])" style="background:#222;margin:10px 0">কার্টে যোগ করুন</button><h3>অর্ডার করুন</h3>
 <form id="orderForm">
 <input name="customer_name" required placeholder="আপনার নাম">
 <input name="mobile" required placeholder="মোবাইল নম্বর">
@@ -48,7 +48,7 @@ function render(list){document.getElementById("grid").innerHTML=list.map((p,i)=>
 <article class="card" onclick="openProduct('${p.code}')">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:`<div class="tile">${p.icon}<span>${p.name.split(" ")[0].toUpperCase()}</span></div>`}
 <div class="body"><div class="name">${p.name}</div><div class="code">কোড: ${p.code}</div>
 <div class="price">${fmt(p.price)}</div><div class="meta">${p.delivery}</div>
-<button>বিস্তারিত ও অর্ডার</button></div></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";}
+<button>বিস্তারিত ও অর্ডার</button><button onclick="event.stopPropagation();addToCart('${p.code}')" style="margin-top:8px;background:#222">কার্টে যোগ করুন</button></div></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";}
 function openProduct(code){current=PRODUCTS.find(p=>p.code===code);
 const imgs=current.images&&current.images.length?current.images:(current.img?[current.img]:[]);
 mmedia.innerHTML=imgs.length?`<img id="mmain" src="${imgs[0]}" alt="${current.name}">`:`<div class="tile">${current.icon}<span>${current.name.split(" ")[0].toUpperCase()}</span></div>`;
@@ -70,4 +70,14 @@ try{const r=await fetch("https://formsubmit.co/ajax/support@tongdukan.com",{meth
 msg.textContent=r.ok?"অর্ডার পাঠানো হয়েছে। আমরা ফোনে যোগাযোগ করব।":"পাঠানো যায়নি, আবার চেষ্টা করুন।";}
 catch(_){msg.textContent="পাঠানো যায়নি, আবার চেষ্টা করুন।";}});
 render(PRODUCTS);
+</script>
+<div class="modal" id="cartModal"><div class="sheet"><button class="close" onclick="cartModal.style.display='none'">✕ বন্ধ</button><h2>আমার কার্ট</h2><div id="cartItems"></div><div class="price" id="cartTotal"></div><h3>একবারে অর্ডার করুন</h3><form id="cartForm"><input name="customer_name" required placeholder="আপনার নাম"><input name="mobile" required placeholder="মোবাইল নম্বর"><textarea name="address" required placeholder="সম্পূর্ণ ঠিকানা"></textarea><input name="district" required placeholder="জেলা"><button type="submit">সব একসাথে অর্ডার করুন</button><p id="cartMsg"></p></form></div></div>
+<script>
+let cart=JSON.parse(localStorage.getItem('td_cart')||'[]');
+function saveCart(){localStorage.setItem('td_cart',JSON.stringify(cart));cartCount.textContent=cart.reduce((a,c)=>a+c.qty,0)}
+function addToCart(code,variant){const p=PRODUCTS.find(x=>x.code===code);const v=variant||(p.variants&&p.variants[0]);const key=code+'|'+(v?v.name:'');const ex=cart.find(c=>c.key===key);if(ex)ex.qty++;else cart.push({key,code,name:p.name,variant:v?v.name:'',price:v?v.price:p.price,qty:1,img:p.img});saveCart();openCart()}
+function openCart(){cartModal.style.display='block';cartItems.innerHTML=cart.length?cart.map((c,i)=>`<div style="display:flex;gap:10px;align-items:center;margin:10px 0"><img src="${c.img}" style="width:60px;height:60px;object-fit:cover;border-radius:8px"><div style="flex:1"><b>${c.name}</b><br>${c.variant}<br>৳${c.price.toLocaleString('en-IN')} × <button style="width:auto;padding:4px 10px" onclick="chgQty(${i},-1)">−</button> ${c.qty} <button style="width:auto;padding:4px 10px" onclick="chgQty(${i},1)">+</button></div><button style="width:auto;background:#eee;color:#c00" onclick="cart.splice(${i},1);saveCart();openCart()">মুছুন</button></div>`).join(''):'<p>কার্ট খালি।</p>';cartTotal.textContent='মোট: ৳'+cart.reduce((a,c)=>a+c.price*c.qty,0).toLocaleString('en-IN')}
+function chgQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart();openCart()}
+cartForm.addEventListener('submit',async e=>{e.preventDefault();if(!cart.length){cartMsg.textContent='কার্ট খালি।';return}cartMsg.textContent='পাঠানো হচ্ছে…';const fd=new FormData(cartForm);fd.append('_subject','টঙ দোকান কার্ট অর্ডার');fd.append('items',cart.map(c=>`${c.code} ${c.name} [${c.variant}] x${c.qty} = ৳${c.price*c.qty}`).join('\n'));fd.append('total_bdt',cart.reduce((a,c)=>a+c.price*c.qty,0));try{const r=await fetch('https://formsubmit.co/ajax/support@tongdukan.com',{method:'POST',headers:{Accept:'application/json'},body:fd});cartMsg.textContent=r.ok?'অর্ডার পাঠানো হয়েছে। আমরা ফোনে যোগাযোগ করব।':'পাঠানো যায়নি, আবার চেষ্টা করুন।';if(r.ok){cart=[];saveCart()}}catch(_){cartMsg.textContent='পাঠানো যায়নি, আবার চেষ্টা করুন।'}});
+saveCart();
 </script></body></html>
