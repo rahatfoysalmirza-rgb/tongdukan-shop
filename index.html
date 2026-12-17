@@ -24,19 +24,27 @@ button{background:#ff6a00;color:#fff;border:0;padding:12px;width:100%;border-rad
 <nav style="display:flex;gap:18px;overflow:auto;padding:10px 2px;font-size:16px;white-space:nowrap"><a href="#" onclick="filterCat('all');return false" style="color:#111;font-weight:800;text-decoration:none;border-bottom:3px solid #111">All</a><a href="#" onclick="filterCat('earbuds');return false" style="color:#666;text-decoration:none">Earbuds</a><a href="#" onclick="filterCat('charger');return false" style="color:#666;text-decoration:none">Charger</a><a href="#" onclick="filterCat('powerbank');return false" style="color:#666;text-decoration:none">Power Bank</a><a href="#" onclick="filterCat('watch');return false" style="color:#666;text-decoration:none">Smart Watch</a><a href="#" onclick="filterCat('cable');return false" style="color:#666;text-decoration:none">Cable</a><a href="#" onclick="filterCat('gadget');return false" style="color:#666;text-decoration:none">Gadget</a></nav><div class="grid" id="grid"></div></main>
 <footer>Tong Dukan — Your trusted destination for every legal product<br>We will call to confirm your order. Delivery time will be shared per product.</footer>
 
-<div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">✕ Close</button>
-<div class="cols"><div id="mmedia"><img id="mimg" alt=""></div><div>
-<h2 id="mname"></h2><p class="code" id="mcode"></p><div class="price" id="mprice"></div>
-<div id="mthumbs" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"></div><label id="mvarwrap" style="display:none">Variant<select id="mvariant" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"></select></label><ul id="mspecs"></ul><p id="mdesc"></p>
-<button onclick="addToCart(current.code,(current.variants||[])[document.getElementById('mvariant').value])" style="background:#222;margin:10px 0">Add to Cart</button><h3>Order now</h3>
+<div class="modal" id="modal" style="padding:0;background:#fff"><div style="max-width:760px;margin:auto;background:#fff;min-height:100%">
+<div style="position:relative"><button onclick="closeModal()" style="position:absolute;top:14px;left:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:22px;padding:0">‹</button>
+<div id="mmedia" onscroll="mcount.textContent=(Math.round(this.scrollLeft/this.clientWidth)+1)+'/'+this.children.length" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none"></div>
+<div id="mcount" style="position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px"></div></div>
+<div style="background:#ffeef2;color:#d6001c;padding:9px 14px;font-size:14px;font-weight:600">✓ Cash on delivery &nbsp;|&nbsp; ✓ Delivery across Bangladesh</div>
+<div style="padding:14px 16px 90px"><div id="mname" style="font-size:17px;line-height:1.4"></div>
+<div id="mprice" style="font-size:26px;font-weight:900;margin:10px 0"></div>
+<div id="mvarchips" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+<select id="mvariant" style="display:none"></select>
+<h3>Details</h3><ul id="mspecs" style="color:#444;line-height:1.7;padding-left:18px"></ul><p id="mdesc" style="color:#444;line-height:1.6;white-space:pre-wrap"></p>
+<h3 id="orderTitle">Order now</h3>
 <form id="orderForm">
 <input name="customer_name" required placeholder="Your name">
 <input name="mobile" required placeholder="Mobile number">
 <textarea name="address" required placeholder="Full address"></textarea>
-<select name="district" class="geo-district" required style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"><option value="">Select district</option></select><select name="upazila" class="geo-upazila" required style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"><option value="">উপSelect district</option></select><select name="union" class="geo-union" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"><option value="">Select union</option></select>
+<select name="district" class="geo-district" required style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"><option value="">Select district</option></select><select name="upazila" class="geo-upazila" required style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"><option value="">Select upazila</option></select><select name="union" class="geo-union" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:16px"><option value="">Select union</option></select>
 <label>Quantity<input type="number" name="quantity" value="1" min="1"></label>
-<button type="submit">Confirm Order</button><p id="msg"></p>
-</form></div></div></div></div>
+<button type="submit" style="border-radius:999px">Confirm Order</button><p id="msg"></p>
+</form></div>
+<div style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;padding:10px 14px;display:flex;gap:10px;z-index:25"><button onclick="addToCart(current.code,(current.variants||[])[document.getElementById('mvariant').value],this)" style="flex:1;background:#fff;color:#111;border:1.5px solid #111;border-radius:999px">Add to Cart</button><button onclick="document.getElementById('orderTitle').scrollIntoView({behavior:'smooth'})" style="flex:2;border-radius:999px">Order Now</button></div>
+</div></div>
 
 <script>
 // Public catalog only: no supplier links, no supplier cost.
@@ -47,15 +55,14 @@ function render(list){document.getElementById("grid").innerHTML=list.map(p=>`
 <article class="card" onclick="openProduct('${p.code}')"><img src="${p.img}" alt="${p.name}" loading="lazy">
 <div class="body"><div class="name">${p.name}</div>
 <div style="display:flex;align-items:center;justify-content:space-between"><div class="price">${fmt(p.price)}</div><button onclick="event.stopPropagation();addToCart('${p.code}',null,this)" style="width:auto;background:${cart.some(c=>c.code===p.code)?'#ffe8d6':'#fff'};color:${cart.some(c=>c.code===p.code)?'#e65100':'#111'};border:1.5px solid ${cart.some(c=>c.code===p.code)?'#f85606':'#111'};border-radius:999px;padding:4px 12px;font-size:16px">🛒+</button></div></div></article>`).join("")||"<p>No products found.</p>";}
+function pickVar(i,btn){mvariant.value=i;mvariant.onchange();[...mvarchips.children].forEach(b=>{b.style.background='#fff';b.style.color='#111'});btn.style.background='#111';btn.style.color='#fff'}
 function openProduct(code){current=PRODUCTS.find(p=>p.code===code);
 const imgs=current.images&&current.images.length?current.images:(current.img?[current.img]:[]);
-mmedia.innerHTML=imgs.length?`<img id="mmain" src="${imgs[0]}" alt="${current.name}">`:`<div class="tile">${current.icon}<span>${current.name.split(" ")[0].toUpperCase()}</span></div>`;
-mthumbs.innerHTML=imgs.map(u=>`<img src="${u}" onclick="document.getElementById('mmain').src=this.src" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer">`).join("");
-const vars=current.variants||[];mvarwrap.style.display=vars.length?"block":"none";
+mmedia.innerHTML=imgs.map(u=>`<img src="${u}" style="flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start">`).join('');mmedia.scrollLeft=0;mcount.textContent='1/'+imgs.length;
+const vars=current.variants||[];mvarchips.innerHTML=vars.map((v,i)=>`<button onclick="pickVar(${i},this)" style="width:auto;padding:8px 16px;border-radius:999px;background:${i===0?'#111':'#fff'};color:${i===0?'#fff':'#111'};border:1.5px solid #111;font-size:14px">${cleanVar(v.name)}</button>`).join('');
 mvariant.innerHTML=vars.map((v,i)=>`<option value="${i}" ${v.in_stock===false?"disabled":""}>${v.name}${v.in_stock===false?" (stock নেই)":""}</option>`).join("");
-mvariant.onchange=()=>{const v=vars[mvariant.value];if(!v)return;mprice.textContent=fmt(v.price);if(v.img&&document.getElementById('mmain'))document.getElementById('mmain').src=v.img;};
-mname.textContent=current.name;
-mcode.textContent="পণ্য Code: "+current.code;mprice.textContent=fmt(current.price);
+mvariant.onchange=()=>{const v=vars[mvariant.value];if(!v)return;mprice.textContent=fmt(v.price);const gi=imgs.indexOf(v.img);if(gi>=0)mmedia.scrollTo({left:gi*mmedia.clientWidth,behavior:'smooth'});};
+mname.textContent=current.name;mprice.textContent=fmt(current.price);
 mspecs.innerHTML=current.specs.map(s=>`<li>${s}</li>`).join("");mdesc.textContent=current.desc;
 modal.style.display="block";}
 function closeModal(){modal.style.display="none"}
