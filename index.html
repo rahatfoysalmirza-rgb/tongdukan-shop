@@ -22,7 +22,7 @@ button{background:#f85606;color:#fff;border:0;padding:13px;width:100%;border-rad
 <header><div class="wrap" style="padding:0"><div class="brand"><img src="logo.jpg" alt="টঙ দোকান" style="height:48px;border-radius:50%;vertical-align:middle"> টঙ দোকান</div><div class="slogan">যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা</div>
 <input class="search" id="q" placeholder="পণ্য খুঁজুন…"><button id="cartBtn" onclick="openCart()" style="margin-top:10px;background:#fff;color:#f85606">🛒 কার্ট (<span id="cartCount">0</span>)</button></div></header>
 <main class="wrap"><h1>Unique Branded Gadget</h1><p>বাংলাদেশে কম পাওয়া যায় এমন ভালো ব্র্যান্ডের charger, powerbank, earbuds ও gadget।</p>
-<div class="grid" id="grid"></div></main>
+<nav style="display:flex;gap:8px;overflow:auto;padding:12px 0"><button onclick="filterCat('all')" style="width:auto;padding:9px 16px;border-radius:999px">সব</button><button onclick="filterCat('earbuds')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">🎧 Earbuds</button><button onclick="filterCat('charger')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">⚡ Charger</button><button onclick="filterCat('powerbank')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">🔋 Power Bank</button><button onclick="filterCat('watch')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">⌚ Smart Watch</button><button onclick="filterCat('cable')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">🔗 Cable</button><button onclick="filterCat('gadget')" style="width:auto;padding:9px 16px;border-radius:999px;background:#222">📷 Gadget</button></nav><div class="grid" id="grid"></div></main>
 <footer>টঙ দোকান — যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা<br>অর্ডারের পর ফোনে যোগাযোগ করে নিশ্চিত করা হবে। ডেলিভারি সময় পণ্যভেদে জানানো হবে।</footer>
 
 <div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">✕ বন্ধ</button>
@@ -69,6 +69,8 @@ fd.append("product_code",current.code);fd.append("product_name",current.name);co
 try{const r=await fetch("https://formsubmit.co/ajax/support@tongdukan.com",{method:"POST",headers:{Accept:"application/json"},body:fd});
 msg.textContent=r.ok?"অর্ডার পাঠানো হয়েছে। আমরা ফোনে যোগাযোগ করব।":"পাঠানো যায়নি, আবার চেষ্টা করুন।";}
 catch(_){msg.textContent="পাঠানো যায়নি, আবার চেষ্টা করুন।";}});
+function catOf(p){const n=p.name.toLowerCase();if(/earbud|earphone|buds/.test(n))return'earbuds';if(/power bank|powerbank/.test(n))return'powerbank';if(/charger|adapter/.test(n))return'charger';if(/watch|band/.test(n))return'watch';if(/cable/.test(n))return'cable';return'gadget'}
+function filterCat(c){render(c==='all'?PRODUCTS:PRODUCTS.filter(p=>catOf(p)===c))}
 render(PRODUCTS);
 </script>
 <div class="modal" id="cartModal"><div class="sheet"><button class="close" onclick="cartModal.style.display='none'">✕ বন্ধ</button><h2>আমার কার্ট</h2><div id="cartItems"></div><div class="price" id="cartTotal"></div><h3>একবারে অর্ডার করুন</h3><form id="cartForm"><input name="customer_name" required placeholder="আপনার নাম"><input name="mobile" required placeholder="মোবাইল নম্বর"><textarea name="address" required placeholder="সম্পূর্ণ ঠিকানা"></textarea><input name="district" required placeholder="জেলা"><button type="submit">সব একসাথে অর্ডার করুন</button><p id="cartMsg"></p></form></div></div>
