@@ -31,7 +31,7 @@ button{background:#ff6a00;color:#fff;border:0;padding:12px;width:100%;border-rad
 <div style="background:#ffeef2;color:#d6001c;padding:9px 14px;font-size:14px;font-weight:600">✓ Cash on delivery &nbsp;|&nbsp; ✓ Delivery across Bangladesh</div>
 <div style="padding:14px 16px 90px"><div id="mname" style="font-size:17px;line-height:1.4"></div>
 <div id="mprice" style="font-size:26px;font-weight:900;margin:10px 0"></div>
-<div id="mvarchips" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+<div id="mvarchips" style="display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px 0;padding:4px"></div>
 <select id="mvariant" style="display:none"></select>
 <h3>Details</h3><ul id="mspecs" style="color:#444;line-height:1.7;padding-left:18px"></ul><p id="mdesc" style="color:#444;line-height:1.6;white-space:pre-wrap"></p>
 <h3 id="orderTitle">Order now</h3>
@@ -60,7 +60,7 @@ function openProduct(code){window.currentCode=code;const _p=PRODUCTS.find(x=>x.c
 const imgs=current.images&&current.images.length?current.images:(current.img?[current.img]:[]);
 mmedia.innerHTML=imgs.map(u=>`<img src="${u}" style="flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start">`).join('');mmedia.scrollLeft=0;mcount.textContent='1/'+imgs.length;
 const vars=current.variants||[];mvarchips.innerHTML=vars.map((v,i)=>{const lab=cleanVar(v.name);const isCode=/^[0-9:;]+$/.test(v.name)||!lab;return `<button title="${lab}" onclick="pickVar(${i},this)" style="width:52px;height:52px;border-radius:50%;padding:0;overflow:hidden;background:#fff url('${v.img}') center/cover;border:${i===0?'3.5px':'1.5px'} solid #111;box-shadow:${i===0?'0 0 0 2px #fff,0 0 0 5px #111':'none'}"></button>${lab&&!isCode?`<span style="align-self:center;font-size:13px;font-weight:600">${lab}</span>`:''}`}).join('');
-mvariant.innerHTML=vars.map((v,i)=>`<option value="${i}" ${v.in_stock===false?"disabled":""}>${v.name}${v.in_stock===false?" (stock নেই)":""}</option>`).join("");
+limitVars();mvariant.innerHTML=vars.map((v,i)=>`<option value="${i}" ${v.in_stock===false?"disabled":""}>${v.name}${v.in_stock===false?" (stock নেই)":""}</option>`).join("");
 mvariant.onchange=()=>{const v=vars[mvariant.value];if(!v)return;mprice.textContent=fmt(v.price);const gi=imgs.indexOf(v.img);if(gi>=0)mmedia.scrollTo({left:gi*mmedia.clientWidth,behavior:'smooth'});};
 mname.textContent=current.name;mprice.textContent=fmt(current.price);
 mspecs.innerHTML=current.specs.map(s=>`<li>${s}</li>`).join("");mdesc.textContent=current.desc;
@@ -98,6 +98,7 @@ async function photoSearch(inp){if(!inp.files[0])return;const url=URL.createObje
 const hints=['Search earbuds…','Search charger…','Search power bank…','Search smart watch…','Search cable…'];let hi=0;setInterval(()=>{const q=document.getElementById('q');if(q&&!q.value&&LANG==='en')q.placeholder=hints[hi++%hints.length]},3000);
 function openCats(){const cats={};PRODUCTS.forEach(p=>{const c=p.cat||catOf(p);cats[c]=(cats[c]||0)+1});catList.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<button style="display:block;width:100%;text-align:left;margin:6px 0;padding:12px" onclick="catModal.style.display='none';render(PRODUCTS.filter(p=>(p.cat||catOf(p))==='${c}'));document.getElementById('grid').scrollIntoView()">${c} <span style="color:#888">(${n})</span></button>`).join('');catModal.style.display='block'}
 function shareProduct(code,name){const url=location.origin+location.pathname+'?p='+code;if(navigator.share)navigator.share({title:name,url});else{navigator.clipboard&&navigator.clipboard.writeText(url);alert('Link copied: '+url)}}
+function limitVars(){const bs=[...mvarchips.querySelectorAll('button')];if(bs.length>6){bs.slice(6).forEach(b=>b.style.display='none');const d=document.createElement('button');d.textContent='···';d.style.cssText='width:52px;height:52px;border-radius:50%;flex:none;border:1.5px solid #ccc;background:#f5f5f5;font-size:20px';d.onclick=()=>{bs.forEach(b=>b.style.display='');d.remove()};mvarchips.appendChild(d)}}
 saveCart();
 </script><script src="bd-geo.js?v=4"></script><script>
 document.querySelectorAll('form').forEach(f=>{const d=f.querySelector('.geo-district'),u=f.querySelector('.geo-upazila'),n=f.querySelector('.geo-union');if(!d)return;d.innerHTML='<option value="">Select district</option>'+BD_GEO.map((x,i)=>`<option value="${x[0]}" data-i="${i}">${x[0]} (${x[1]})</option>`).join('');d.onchange=()=>{const i=d.selectedOptions[0].dataset.i;u.innerHTML='<option value="">উপSelect district</option>'+(i!==undefined?BD_GEO[i][2].map((y,j)=>`<option value="${y[0]}" data-i="${i}" data-j="${j}">${y[0]} (${y[1]})</option>`).join(''):'');n.innerHTML='<option value="">Select union</option>'};u.onchange=()=>{const o=u.selectedOptions[0];n.innerHTML='<option value="">Select union</option>'+(o.dataset.i!==undefined?BD_GEO[o.dataset.i][2][o.dataset.j][2].map(z=>`<option value="${z[0]}">${z[0]} (${z[1]})</option>`).join(''):'')}});
