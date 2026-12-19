@@ -1,5 +1,14 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>টঙ দোকান — যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা</title>
+<meta name="theme-color" content="#ff6a00">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="টঙ দোকান">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+
 <meta name="description" content="টঙ দোকান — যেকোনো বৈধ পণ্যের নিশ্চিত শেষ ঠিকানা। Unique branded gadget, সারা বাংলাদেশে ডেলিভারি।">
 <style>
 *{box-sizing:border-box}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f7f7f8;color:#111}
@@ -104,4 +113,28 @@ document.querySelectorAll('form').forEach(f=>{const d=f.querySelector('.geo-dist
 </script><nav style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:8px 4px;z-index:10;font-size:12px;text-align:center"><a href="#" style="color:#e65100;text-decoration:none">🏠<br>Home</a><a href="#" onclick="openCats();return false" style="color:#111;text-decoration:none">☰<br>Categories</a><a href="#" onclick="deliveryModal.style.display='block';return false" style="color:#111;text-decoration:none">🚚<br>Delivery</a><a href="#" onclick="openCart();return false" style="color:#111;text-decoration:none">🛒<br>Cart (<span id="cartCount2">0</span>)</a><a href="#" onclick="document.getElementById('settingsModal').style.display='block';return false" style="color:#111;text-decoration:none">⚙️<br>Settings</a></nav><div style="height:70px"></div><div class="modal" id="catModal"><div class="sheet" style="max-width:460px;max-height:85vh;overflow:auto"><button class="close" onclick="catModal.style.display='none'">✕ Close</button><h2>Categories</h2><div id="catList"></div></div></div>
 <div class="modal" id="deliveryModal"><div class="sheet" style="max-width:460px"><button class="close" onclick="deliveryModal.style.display='none'">✕ Close</button><h2>Delivery</h2><p>✓ Delivery across Bangladesh</p><p>✓ Cash on delivery available</p><p>Estimated delivery time is confirmed when your order is placed. For any question, contact us on WhatsApp or email support@utsab.online.</p></div></div>
 <div class="modal" id="settingsModal"><div class="sheet" style="max-width:420px"><button class="close" onclick="settingsModal.style.display='none'">✕ Close</button><h2>Settings</h2><p style="color:#666">Language / ভাষা</p><button onclick="setLang('en')" style="margin:6px 0">English</button><button onclick="setLang('bn')" style="margin:6px 0;background:#222">বাংলা</button></div></div><script>let lastSearch=[];function applyFilter(){let r=[...lastSearch];let pv=document.getElementById('priceSel').value;if(pv)r=r.filter(x=>x.price<=+pv);let sv=document.getElementById('sortSel').value;if(sv==='low')r.sort((a,b)=>a.price-b.price);if(sv==='high')r.sort((a,b)=>b.price-a.price);render(r)}
-document.getElementById('q').addEventListener('input',e=>{let v=e.target.value.trim().toLowerCase();document.getElementById('filterBar').style.display=v?'flex':'none';if(v){lastSearch=PRODUCTS.filter(x=>(x.name+' '+x.cat+' '+x.code).toLowerCase().includes(v));applyFilter()}else render(PRODUCTS)});</script></body></html>
+document.getElementById('q').addEventListener('input',e=>{let v=e.target.value.trim().toLowerCase();document.getElementById('filterBar').style.display=v?'flex':'none';if(v){lastSearch=PRODUCTS.filter(x=>(x.name+' '+x.cat+' '+x.code).toLowerCase().includes(v));applyFilter()}else render(PRODUCTS)});</script><div id="tdInstallBanner" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9998;background:#111;color:#fff;border-radius:16px;padding:14px 44px 14px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:14px;line-height:1.5">
+<b>টঙ দোকান অ্যাপ বসান</b><br>Safari-তে নিচের <b>Share ⬆</b> বাটনে চাপ দিয়ে <b>“Add to Home Screen”</b> বেছে নিন।
+<button id="tdInstallClose" aria-label="বন্ধ করুন" style="position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border-radius:50%;background:#333;color:#fff;font-size:16px">✕</button>
+</div>
+<script>
+(function(){
+  try{
+    var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    var isSafari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);
+    var standalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+    var dismissed=false;
+    try{dismissed=localStorage.getItem('td_install_dismissed')==='1'}catch(e){}
+    if(isIOS&&isSafari&&!standalone&&!dismissed){
+      var b=document.getElementById('tdInstallBanner');
+      if(b)b.style.display='block';
+    }
+    var c=document.getElementById('tdInstallClose');
+    if(c)c.onclick=function(){var b=document.getElementById('tdInstallBanner');if(b)b.style.display='none';try{localStorage.setItem('td_install_dismissed','1')}catch(e){}};
+  }catch(e){}
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+})();
+</script>
+</body></html>
